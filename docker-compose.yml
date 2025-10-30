@@ -1,0 +1,23 @@
+services:
+  basicbankapi:
+    container_name: basic-bank-api
+    build:
+      context: .
+      dockerfile: src/BasicBankAPI/Dockerfile
+      args: 
+        - BUILD_CONFIGURATION=Debug
+    volumes:
+      - ./src/BasicBankAPI/out:/app/out
+
+  rabbitmq:
+    container_name: basic-bank-api-rabbitmq
+    networks:
+      - proxy
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+
+networks:
+  proxy:
+    driver: bridge
